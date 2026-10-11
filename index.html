@@ -3,208 +3,202 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Linu Teresa - Portfolio</title>
+  <title>Work | Linu Teresa</title>
+  <meta name="description" content="Linu Teresa builds ML and agentic-AI systems, from RAG pipelines to multi-agent orchestration. A look at the projects and what she did on each.">
+  <meta name="theme-color" content="#EEF1F6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Work | Linu Teresa">
+  <meta property="og:description" content="ML and agentic-AI projects, and what I actually did on each.">
+  <script>
+    try {
+      var w = sessionStorage.getItem("wipe");
+      if (w) {
+        document.documentElement.classList.add("wipe-cover");
+        if (w === "photo") document.documentElement.setAttribute("data-wipe", "photo");
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-  <canvas id="canvas"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="nav-fixed" id="nav">
-    <a href="#home" class="logo">LT<span class="logo-dot"></span></a>
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link active">Home</a></li>
-      <li><a href="#about" class="nav-link">About</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-      <span class="nav-indicator" aria-hidden="true"></span>
-    </ul>
-    <a href="#contact" class="nav-cta">Get in touch</a>
-  </nav>
+  <header class="site-header">
+    <a class="brand" href="index.html">Linu Teresa</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <div class="content-wrapper">
-    <section id="home" class="hero">
-      <div class="hero-content">
-        <div class="eyebrow"><span class="eyebrow-line"></span>Portfolio · 2026</div>
-        <h1>Linu <span class="grad">Teresa</span></h1>
-        <p class="hero-role">Software Developer · MS Data Science '27 · Problem Solver</p>
-        <p class="hero-desc">
-          I take ML, data, and agentic-AI systems from research to production: RAG pipelines,
-          multi-agent orchestration, and LLM alignment, all backed by 2+ years shipping scalable
-          backend services.
-        </p>
-        <div class="cta-buttons">
-          <a href="#projects" class="btn btn-primary">Explore work <i class="bi bi-arrow-right"></i></a>
-          <a href="assets/Linu_Teresa_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">View résumé</a>
-        </div>
-        <div class="hero-meta">
-          <span class="status-dot"></span> Open to AI/ML Engineering, Software Engineering, and Data Science roles
-        </div>
-      </div>
-      <div class="scroll-indicator" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg>
-      </div>
+  <main id="main" class="page">
+    <section class="intro">
+      <h1>I take ML and agentic-AI systems from research to production.</h1>
+      <p class="lede">
+        I'm Linu Teresa, an M.S. Data Science student at the University of Maryland and a former
+        software engineer at Accenture. Below is what I've built, and what I actually did on each project.
+      </p>
+      <p class="lede">
+        Open to AI/ML engineering, software engineering and data science roles.
+        <a href="assets/Linu_Teresa_Resume.pdf" target="_blank" rel="noopener noreferrer">Read my résumé</a>.
+      </p>
     </section>
 
-    <section id="about">
-      <div class="section-inner">
-        <header class="section-head" data-reveal>
-          <span class="section-num">01</span>
-          <h2 class="section-title">About</h2>
-          <p class="section-sub">A quick introduction</p>
-        </header>
-        <div class="about-content">
-          <figure class="about-figure" data-reveal>
-            <img src="images/about/1.png" alt="Linu Teresa">
-          </figure>
-          <div class="about-text" data-reveal>
-            <h3>From research to production</h3>
-            <p>
-              I'm an M.S. Data Science candidate at the University of Maryland with 2+
-              years as a software engineer at Accenture, where I shipped Java and Spring Boot
-              microservices and REST APIs serving 1,000+ daily users. I'm now an ML research intern at Vitreous State Laboratory in D.C., where I focus on
-              building reproducible Python evaluation pipelines on real scientific data.
-            </p>
-            <p>
-              My projects push on making LLMs dependable: a hybrid-retrieval RAG pipeline over
-              biomedical literature, a multi-agent orchestration engine that uses Bayesian modeling
-              to cut hallucination loops, and a from-scratch RLHF stack (SFT, reward models,
-              PPO/DPO/GRPO), all running over data infrastructure built with Spark, Airflow, and
-              Dask. I am also first author on an IEEE RASSE 2023 paper. Outside of code, I love to paint and
-              capture photos.
-            </p>
-            <ul class="about-focus">
-              <li><i class="bi bi-stars"></i> Agentic &amp; multi-agent systems</li>
-              <li><i class="bi bi-search"></i> RAG &amp; retrieval</li>
-              <li><i class="bi bi-sliders"></i> LLM alignment / RLHF</li>
-              <li><i class="bi bi-hdd-network"></i> Big-data pipelines</li>
-              <li><i class="bi bi-braces"></i> Backend &amp; APIs</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="section-inner">
-        <header class="section-head" data-reveal>
-          <span class="section-num">02</span>
-          <h2 class="section-title">Projects</h2>
-          <p class="section-sub">A selection of recent work. Full code on GitHub.</p>
-        </header>
-        <div class="projects-grid" id="github-projects-grid"></div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="section-inner">
-        <header class="section-head" data-reveal>
-          <span class="section-num">03</span>
-          <h2 class="section-title">Skills</h2>
-          <p class="section-sub">What I bring to ML&nbsp;engineer, AI&nbsp;engineer, and SWE roles</p>
-        </header>
-        <div class="skills-columns">
-          <div class="skill-group" data-reveal>
-            <h4>AI / LLM Engineering</h4>
-            <ul>
-              <li>LLMs &amp; prompt engineering</li>
-              <li>RAG &amp; hybrid retrieval (BM25 + dense)</li>
-              <li>Agentic &amp; multi-agent systems</li>
-              <li>LangGraph, LangChain, MCP</li>
-              <li>Vector DBs: Pinecone, ChromaDB</li>
-              <li>LLM evaluation &amp; guardrails</li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal>
-            <h4>Machine Learning</h4>
-            <ul>
-              <li>PyTorch, scikit-learn, TensorFlow</li>
-              <li>RLHF: SFT, reward models, PPO/DPO/GRPO</li>
-              <li>Feature engineering &amp; model evaluation</li>
-              <li>Cross-validation &amp; significance testing</li>
-              <li>Statistics &amp; data modeling</li>
-              <li>Bayesian modeling (pgmpy)</li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal>
-            <h4>Data &amp; Big Data</h4>
-            <ul>
-              <li>Apache Spark, Dask</li>
-              <li>Airflow: ETL &amp; orchestration</li>
-              <li>pandas, NumPy</li>
-              <li>Snowflake</li>
-              <li>Neo4j, MongoDB, Redis</li>
-              <li>SQL: PostgreSQL, SQL Server</li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal>
-            <h4>Backend / SWE</h4>
-            <ul>
-              <li>Java, Spring Boot</li>
-              <li>Python: FastAPI, async</li>
-              <li>Node.js, Express</li>
-              <li>REST APIs &amp; microservices</li>
-              <li>SQL optimization &amp; caching</li>
-              <li>Testing: JUnit, Karate, pytest</li>
-              <li>Data structures &amp; algorithms</li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal>
-            <h4>Platform &amp; MLOps</h4>
-            <ul>
-              <li>Docker</li>
-              <li>AWS, Azure</li>
-              <li>CI/CD: GitHub Actions</li>
-              <li>Git, Agile, code review</li>
-              <li>Linux &amp; shell</li>
-              <li>Experiment tracking &amp; reporting</li>
-            </ul>
-          </div>
-          <div class="skill-group" data-reveal>
-            <h4>Languages &amp; Frontend</h4>
-            <ul>
-              <li>Python, Java, SQL</li>
-              <li>JavaScript / TypeScript</li>
-              <li>C / C++</li>
-              <li>React, HTML / CSS</li>
-              <li>Flutter / Dart</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="section-inner">
-        <div class="contact-card" data-reveal>
-          <span class="section-num">04</span>
-          <h2>Let's connect</h2>
-          <p class="contact-text">
-            I'm open to opportunities and collaborations. Reach out via email, connect on LinkedIn,
-            or view my résumé.
+    <section class="projects" aria-label="Projects">
+      <article class="project">
+        <h2 class="project__title">Bayes Execution Engine</h2>
+        <div class="project__body">
+          <p class="project__story">
+            Multi-agent pipelines get stuck in loops when a model hallucinates, and stall when two sources
+            disagree. I built a plan-and-execute engine where the LLM writes the plan and a Bayesian model
+            (pgmpy) settles conflicting data, so each run follows a fixed path instead of wandering. It
+            orchestrates local LLMs with LangGraph and MCP.
           </p>
-          <div class="contact-links">
-            <a href="mailto:lteresa@umd.edu" class="contact-link"><i class="bi bi-envelope-fill"></i> Email</a>
-            <a href="https://www.linkedin.com/in/linuteresa" target="_blank" rel="noopener noreferrer" class="contact-link"><i class="bi bi-linkedin"></i> LinkedIn</a>
-            <a href="assets/Linu_Teresa_Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-link"><i class="bi bi-file-earmark-text-fill"></i> Résumé</a>
-            <a href="https://www.github.com/linuteresa" target="_blank" rel="noopener noreferrer" class="contact-link"><i class="bi bi-github"></i> GitHub</a>
-          </div>
+          <p class="project__tech">Python, LangGraph, MCP, Bayesian networks (pgmpy), multi-agent orchestration</p>
+          <a class="project__link" href="https://github.com/linuteresa/bayes-execution-engine" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
         </div>
-      </div>
+      </article>
+
+      <article class="project">
+        <h2 class="project__title">Biomed RAG</h2>
+        <div class="project__body">
+          <p class="project__story">
+            A retrieval pipeline over PubMed and PMC papers, built the way I'd want one in production:
+            chunks that follow each paper's sections, dense and BM25 retrieval combined, and a labelled test
+            set so I can measure Recall, nDCG and MRR instead of guessing. Every answer comes with citations
+            you can check.
+          </p>
+          <p class="project__tech">RAG, LlamaIndex, hybrid retrieval, Pinecone, retrieval evaluation</p>
+          <a class="project__link" href="https://github.com/linuteresa/biomed-rag" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h2 class="project__title">LLM Alignment Lab</h2>
+        <div class="project__body">
+          <p class="project__story">
+            To understand RLHF properly, I built the whole stack from scratch in PyTorch: supervised
+            fine-tuning, reward modeling, then PPO, DPO and GRPO. The write-up is built around a
+            reward-hacking case study that shows what the KL penalty does.
+          </p>
+          <p class="project__tech">PyTorch, RLHF, PPO / DPO / GRPO, reward modeling</p>
+          <a class="project__link" href="https://github.com/linuteresa/llm-alignment-lab" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h2 class="project__title">Big Data Analytics</h2>
+        <div class="project__body">
+          <p class="project__story">
+            Seven projects that cover the big-data stack end to end: batch and streaming jobs in Spark and
+            Dask, workflows scheduled with Airflow, and data kept in relational, document, graph and vector
+            stores.
+          </p>
+          <p class="project__tech">Apache Spark, Airflow, Dask, Neo4j, MongoDB, ChromaDB</p>
+          <a class="project__link" href="https://github.com/linuteresa/big-data-analytics" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h2 class="project__title">F1 Overtaking Analytics</h2>
+        <div class="project__body">
+          <p class="project__story">
+            How hard is it to overtake in Formula 1? I built a pipeline over decades of historical race data
+            (ingestion, feature engineering, visualization) to put a number on it, then trained a predictive
+            model on the features I engineered.
+          </p>
+          <p class="project__tech">pandas, scikit-learn, feature engineering, data visualization</p>
+          <a class="project__link" href="https://github.com/linuteresa/Data-pipeline-and-Analytics-Framework-Formula-One-historical-data" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h2 class="project__title">News Agent</h2>
+        <div class="project__body">
+          <p class="project__story">
+            An agent that puts together a current-affairs briefing and delivers it every day, without me
+            touching it.
+          </p>
+          <p class="project__tech">Python, agentic AI, LLM tools, scheduled workflows</p>
+          <a class="project__link" href="https://github.com/linuteresa/news-agent" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project">
+        <h2 class="project__title">Peekaboo</h2>
+        <div class="project__body">
+          <p class="project__story">
+            An interactive learning web app for preschoolers, with an AI tutor, built around a canvas play
+            surface.
+          </p>
+          <p class="project__tech">JavaScript, Canvas 2D, AI tutor</p>
+          <a class="project__link" href="https://github.com/linuteresa/peekaboo-webapp" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </div>
+      </article>
     </section>
 
-    <footer class="site-footer">
-      <span>© <span id="year"></span> Linu Teresa</span>
-      <span>Data Science @ UMD</span>
-    </footer>
+    <h2 class="section-title">Experience</h2>
+    <dl class="rows">
+      <div>
+        <dt>May 2026 to now</dt>
+        <dd>
+          <p><strong>Machine learning research intern</strong>, Vitreous State Laboratory, The Catholic University of America, Washington, DC</p>
+          <p>I own Python ML pipelines from model development to validation on real scientific data, with a reproducible evaluation stack built on pandas and scikit-learn, cross-validation and significance testing.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>Jul 2023 to Jul 2025</dt>
+        <dd>
+          <p><strong>Software engineer</strong>, Accenture, Kochi</p>
+          <p>I shipped Java and Spring Boot microservices and REST APIs behind analytics dashboards used by 1,000+ people every day. I sped up backend responses by 35–40% with SQL optimization and caching, and raised test coverage to 85%, which cut production defects by 60%.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>Dec 2021 to Dec 2022</dt>
+        <dd>
+          <p><strong>Research intern</strong>, IIIT Hyderabad</p>
+          <p>I delivered a real-time data pipeline and dashboard for distributed sensor data. The project won funding from the Government of Kerala to scale it up.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>2023</dt>
+        <dd>
+          <p><strong>First author, IEEE RASSE 2023</strong></p>
+          <p>Enhancing Children's Learning Experience: Interactive and Personalized Video Learning with AI Technology.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>Aug 2025 to May 2027</dt>
+        <dd>
+          <p><strong>M.S. Data Science</strong>, University of Maryland, College Park (GPA 4.0)</p>
+        </dd>
+      </div>
+    </dl>
+
+    <p class="lede">Want to talk about a role or a project? <a href="contact.html">Get in touch</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Linu Teresa</span>
+    <span>M.S. Data Science, University of Maryland</span>
+  </footer>
+
+  <div class="wipe" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
+      <path class="wipe__paper" d="M -140 820 C 100 1140 240 -160 500 330 S 900 1180 1140 200"/>
+      <path class="wipe__accent" d="M 1140 820 C 900 1120 760 -140 500 600 S 100 1160 -140 160"/>
+    </svg>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/transition.js" defer></script>
 </body>
 </html>

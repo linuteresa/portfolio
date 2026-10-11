@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Linu Teresa</title>
+  <meta name="description" content="Linu Teresa is an M.S. Data Science student at the University of Maryland and a former software engineer. Background, focus areas and skills.">
+  <meta name="theme-color" content="#EEF1F6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About | Linu Teresa">
+  <meta property="og:description" content="Background, focus areas and skills.">
+  <script>
+    try {
+      var w = sessionStorage.getItem("wipe");
+      if (w) {
+        document.documentElement.classList.add("wipe-cover");
+        if (w === "photo") document.documentElement.setAttribute("data-wipe", "photo");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Linu Teresa</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <h1 class="page-title">From research to production.</h1>
+
+    <div class="about">
+      <figure class="about__photo">
+        <img src="images/about/1.png" width="768" height="945" alt="Linu Teresa">
+      </figure>
+
+      <div class="prose">
+        <p>
+          I'm an M.S. Data Science candidate at the University of Maryland. Before that I spent two years
+          as a software engineer at Accenture, shipping Java and Spring Boot microservices and REST APIs
+          for dashboards with 1,000+ daily users. Right now I'm a machine learning research intern at
+          Vitreous State Laboratory in Washington, DC, where I build reproducible Python evaluation
+          pipelines on real scientific data.
+        </p>
+        <p>
+          My projects are about making LLMs dependable: a hybrid-retrieval RAG pipeline over biomedical
+          literature, a multi-agent orchestration engine that uses Bayesian modeling to cut hallucination
+          loops, and a from-scratch RLHF stack covering SFT, reward models, PPO, DPO and GRPO. They run on
+          data infrastructure built with Spark, Airflow and Dask. I'm also first author on a paper at
+          IEEE RASSE 2023.
+        </p>
+        <p>
+          Away from the keyboard I paint and take photos. The photos have <a href="photography.html">a page of their own</a>.
+        </p>
+        <p>
+          I'm looking for AI/ML engineering, software engineering and data science roles.
+          The <a href="index.html">Work page</a> shows what I've built, and you can
+          <a href="contact.html">contact me</a> any time.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Skills</h2>
+    <dl class="rows">
+      <div>
+        <dt>AI and LLM engineering</dt>
+        <dd>LLMs and prompt engineering, RAG and hybrid retrieval (BM25 plus dense), agentic and multi-agent systems, LangGraph, LangChain, MCP, vector databases (Pinecone, ChromaDB), LLM evaluation and guardrails</dd>
+      </div>
+      <div>
+        <dt>Machine learning</dt>
+        <dd>PyTorch, scikit-learn, TensorFlow, RLHF (SFT, reward models, PPO, DPO, GRPO), feature engineering and model evaluation, cross-validation and significance testing, statistics and data modeling, Bayesian modeling (pgmpy)</dd>
+      </div>
+      <div>
+        <dt>Data and big data</dt>
+        <dd>Apache Spark, Dask, Airflow for ETL and orchestration, pandas, NumPy, Snowflake, Neo4j, MongoDB, Redis, SQL (PostgreSQL, SQL Server)</dd>
+      </div>
+      <div>
+        <dt>Backend and software</dt>
+        <dd>Java and Spring Boot, Python (FastAPI, async), Node.js and Express, REST APIs and microservices, SQL optimization and caching, testing with JUnit, Karate and pytest, data structures and algorithms</dd>
+      </div>
+      <div>
+        <dt>Platform and MLOps</dt>
+        <dd>Docker, AWS, Azure, CI/CD with GitHub Actions, Git, Agile and code review, Linux and shell, experiment tracking and reporting</dd>
+      </div>
+      <div>
+        <dt>Languages and frontend</dt>
+        <dd>Python, Java, SQL, JavaScript and TypeScript, C and C++, React, HTML and CSS, Flutter and Dart</dd>
+      </div>
+    </dl>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Linu Teresa</span>
+    <span>M.S. Data Science, University of Maryland</span>
+  </footer>
+
+  <div class="wipe" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
+      <path class="wipe__paper" d="M -140 820 C 100 1140 240 -160 500 330 S 900 1180 1140 200"/>
+      <path class="wipe__accent" d="M 1140 820 C 900 1120 760 -140 500 600 S 100 1160 -140 160"/>
+    </svg>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/transition.js" defer></script>
+</body>
+</html>

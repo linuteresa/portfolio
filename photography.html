@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography | Linu Teresa</title>
+  <meta name="description" content="Photographs by Linu Teresa, taken for fun.">
+  <meta name="theme-color" content="#EEF1F6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photography | Linu Teresa">
+  <meta property="og:description" content="Photographs taken for fun.">
+  <script>
+    try {
+      var w = sessionStorage.getItem("wipe");
+      if (w) {
+        document.documentElement.classList.add("wipe-cover");
+        if (w === "photo") document.documentElement.setAttribute("data-wipe", "photo");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">Linu Teresa</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="photography.html" aria-current="page">Photography</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <h1 class="page-title">Photography</h1>
+    <p class="lede">Photos I've taken for fun. Click one to see it larger.</p>
+
+    <div class="gallery" id="gallery"></div>
+    <p class="gallery__empty" id="gallery-empty" hidden>New photos are on the way.</p>
+    <noscript><p class="gallery__empty">The gallery needs JavaScript to load the photos.</p></noscript>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <div class="lightbox__stage">
+      <img class="lightbox__img" alt="">
+      <p class="lightbox__caption" aria-live="polite"></p>
+    </div>
+    <button class="lightbox__btn lightbox__close" type="button">Close</button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo">Previous</button>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo">Next</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Linu Teresa</span>
+    <span>M.S. Data Science, University of Maryland</span>
+  </footer>
+
+  <div class="wipe" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
+      <path class="wipe__paper" d="M -140 820 C 100 1140 240 -160 500 330 S 900 1180 1140 200"/>
+      <path class="wipe__accent" d="M 1140 820 C 900 1120 760 -140 500 600 S 100 1160 -140 160"/>
+    </svg>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/transition.js" defer></script>
+</body>
+</html>
