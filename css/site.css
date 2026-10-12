@@ -1051,3 +1051,37 @@ a:hover {
     height: 2.75rem;
   }
 }
+
+/* ---------- pinned reel (desktop: page scroll moves projects sideways) ---------- */
+
+.work.is-pinned {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.reel__track.is-pinned {
+  overflow-x: hidden;
+  scroll-snap-type: none;
+}
+
+/* in a column flexbox, auto side margins would shrink the header to its content */
+.work.is-pinned > .reel-head,
+.work.is-pinned > .reel {
+  width: 100%;
+}
+
+/* keep a whole panel, and the progress bar, on screen on shorter laptop screens:
+   the illustration gives up height, the text keeps its width */
+.reel__track.is-pinned .panel__art {
+  aspect-ratio: auto;
+  height: clamp(11rem, calc(100vh - 28rem), 22.5rem);
+}
+
+#experience {
+  scroll-margin-top: 1.5rem;
+}
