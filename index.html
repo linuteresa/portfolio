@@ -241,6 +241,125 @@
       </span>
     </a>
 
+    <section class="toolkit" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="toolkit__head">
+          <h2 class="section-title" id="skills-title">The toolkit</h2>
+          <p class="toolkit__lede">Everything I've shipped something with. Grab a tile and throw it, or pick a category to see what's in it.</p>
+        </div>
+        <div class="toolkit__filters" role="group" aria-label="Show skills by category">
+        <button type="button" class="chip" data-cat="all" aria-pressed="true">Everything</button>
+        <button type="button" class="chip chip--ai" data-cat="ai" aria-pressed="false">AI and LLMs</button>
+        <button type="button" class="chip chip--ml" data-cat="ml" aria-pressed="false">Machine learning</button>
+        <button type="button" class="chip chip--data" data-cat="data" aria-pressed="false">Data</button>
+        <button type="button" class="chip chip--backend" data-cat="backend" aria-pressed="false">Backend</button>
+        <button type="button" class="chip chip--platform" data-cat="platform" aria-pressed="false">Platform</button>
+        <button type="button" class="chip chip--lang" data-cat="lang" aria-pressed="false">Languages</button>
+          <button type="button" class="chip chip--shake" data-shake hidden>Shake it up</button>
+        </div>
+        <div class="toolkit__box" data-toolkit>
+          <ul class="toolkit__tiles" aria-label="Skills">
+          <li class="tile tile--ai tile--big" data-cat="ai">LLMs</li>
+          <li class="tile tile--ai tile--big" data-cat="ai">RAG</li>
+          <li class="tile tile--ai" data-cat="ai">LangGraph</li>
+          <li class="tile tile--ai" data-cat="ai">LangChain</li>
+          <li class="tile tile--ai" data-cat="ai">MCP</li>
+          <li class="tile tile--ai" data-cat="ai">Multi-agent systems</li>
+          <li class="tile tile--ai" data-cat="ai">Prompt engineering</li>
+          <li class="tile tile--ai" data-cat="ai">LLM evaluation</li>
+          <li class="tile tile--ai" data-cat="ai">LlamaIndex</li>
+          <li class="tile tile--ai" data-cat="ai">Pinecone</li>
+          <li class="tile tile--ai" data-cat="ai">ChromaDB</li>
+          <li class="tile tile--ml tile--big" data-cat="ml">PyTorch</li>
+          <li class="tile tile--ml" data-cat="ml">scikit-learn</li>
+          <li class="tile tile--ml" data-cat="ml">TensorFlow</li>
+          <li class="tile tile--ml" data-cat="ml">RLHF</li>
+          <li class="tile tile--ml" data-cat="ml">PPO / DPO / GRPO</li>
+          <li class="tile tile--ml" data-cat="ml">Reward modeling</li>
+          <li class="tile tile--ml" data-cat="ml">Bayesian modeling</li>
+          <li class="tile tile--ml" data-cat="ml">Feature engineering</li>
+          <li class="tile tile--ml" data-cat="ml">Statistics</li>
+          <li class="tile tile--ml" data-cat="ml">Hyperparameter optimization</li>
+          <li class="tile tile--ml" data-cat="ml">AutoAI</li>
+          <li class="tile tile--ml" data-cat="ml">Fraud analysis</li>
+          <li class="tile tile--data tile--big" data-cat="data">Apache Spark</li>
+          <li class="tile tile--data" data-cat="data">Airflow</li>
+          <li class="tile tile--data" data-cat="data">Dask</li>
+          <li class="tile tile--data" data-cat="data">pandas</li>
+          <li class="tile tile--data" data-cat="data">NumPy</li>
+          <li class="tile tile--data" data-cat="data">Snowflake</li>
+          <li class="tile tile--data" data-cat="data">Neo4j</li>
+          <li class="tile tile--data" data-cat="data">MongoDB</li>
+          <li class="tile tile--data" data-cat="data">Redis</li>
+          <li class="tile tile--data" data-cat="data">PostgreSQL</li>
+          <li class="tile tile--data" data-cat="data">SQL Server</li>
+          <li class="tile tile--data" data-cat="data">EDA</li>
+          <li class="tile tile--data" data-cat="data">JMP</li>
+          <li class="tile tile--data" data-cat="data">Statistica</li>
+          <li class="tile tile--backend tile--big" data-cat="backend">Java</li>
+          <li class="tile tile--backend" data-cat="backend">Spring Boot</li>
+          <li class="tile tile--backend" data-cat="backend">FastAPI</li>
+          <li class="tile tile--backend" data-cat="backend">Node.js</li>
+          <li class="tile tile--backend" data-cat="backend">REST APIs</li>
+          <li class="tile tile--backend" data-cat="backend">Microservices</li>
+          <li class="tile tile--backend" data-cat="backend">JUnit</li>
+          <li class="tile tile--backend" data-cat="backend">pytest</li>
+          <li class="tile tile--platform" data-cat="platform">Docker</li>
+          <li class="tile tile--platform" data-cat="platform">AWS</li>
+          <li class="tile tile--platform" data-cat="platform">Azure</li>
+          <li class="tile tile--platform" data-cat="platform">GitHub Actions</li>
+          <li class="tile tile--platform" data-cat="platform">Git</li>
+          <li class="tile tile--platform" data-cat="platform">Linux</li>
+          <li class="tile tile--lang tile--big" data-cat="lang">Python</li>
+          <li class="tile tile--lang" data-cat="lang">SQL</li>
+          <li class="tile tile--lang" data-cat="lang">TypeScript</li>
+          <li class="tile tile--lang" data-cat="lang">JavaScript</li>
+          <li class="tile tile--lang" data-cat="lang">C++</li>
+          <li class="tile tile--lang" data-cat="lang">React</li>
+          <li class="tile tile--lang" data-cat="lang">Flutter</li>
+          </ul>
+        </div>
+
+        <div class="stamps-head">
+          <h3 class="stamps-title">Stamps collected</h3>
+          <p class="stamps-lede">Certificates I've earned along the way. You can verify them on <a href="https://www.linkedin.com/in/linuteresa" target="_blank" rel="noopener noreferrer">my LinkedIn</a>.</p>
+        </div>
+        <ol class="stamps" data-stamps>
+          <li class="stamp stamp--ibm" style="--r: -5deg">
+            <span class="stamp__issuer">IBM</span>
+            <span class="stamp__name">Machine Learning for Data Science Projects</span>
+            <span class="stamp__date">Oct 2026</span>
+          </li>
+          <li class="stamp stamp--dc stamp--feature" style="--r: 3deg">
+            <span class="stamp__issuer">DataCamp</span>
+            <span class="stamp__name">AI Engineer for Data Scientists Associate</span>
+            <span class="stamp__date">Jul 2026</span>
+            <span class="stamp__extra">Certified until Jul 2028</span>
+          </li>
+          <li class="stamp stamp--dc" style="--r: -2deg">
+            <span class="stamp__issuer">DataCamp</span>
+            <span class="stamp__name">Retrieval Augmented Generation (RAG) with LangChain</span>
+            <span class="stamp__date">May 2026</span>
+          </li>
+          <li class="stamp stamp--dc" style="--r: 4deg">
+            <span class="stamp__issuer">DataCamp</span>
+            <span class="stamp__name">Graph RAG with LangChain and Neo4j</span>
+            <span class="stamp__date">Apr 2026</span>
+          </li>
+          <li class="stamp stamp--dc" style="--r: -3deg">
+            <span class="stamp__issuer">DataCamp</span>
+            <span class="stamp__name">Bayesian Data Analysis in Python</span>
+            <span class="stamp__date">Feb 2026</span>
+          </li>
+          <li class="stamp stamp--dc" style="--r: 2deg">
+            <span class="stamp__issuer">DataCamp</span>
+            <span class="stamp__name">Statistical Simulation in Python</span>
+            <span class="stamp__date">Feb 2026</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="wrap" id="experience" aria-labelledby="exp-title">
       <h2 class="section-title" id="exp-title">Experience</h2>
       <dl class="rows">
@@ -300,9 +419,11 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
   <script src="js/site.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/reel.js" defer></script>
+  <script src="js/toolkit.js" defer></script>
   <script src="js/transition.js" defer></script>
 </body>
 </html>

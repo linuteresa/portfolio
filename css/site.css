@@ -1085,3 +1085,292 @@ a:hover {
 #experience {
   scroll-margin-top: 1.5rem;
 }
+
+/* =========================================================
+   Toolkit (skills) and stamps (certifications)
+   ========================================================= */
+
+.toolkit {
+  padding: clamp(4rem, 9vw, 7rem) 0 clamp(2rem, 4vw, 3rem);
+  /* stamps start oversized before they "land"; don't let them widen the page */
+  overflow-x: clip;
+}
+
+.toolkit__head {
+  display: grid;
+  gap: 0.75rem 3rem;
+  align-items: end;
+}
+
+@media (min-width: 56em) {
+  .toolkit__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+.toolkit__head .section-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  letter-spacing: -0.035em;
+}
+
+.toolkit__lede {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.toolkit__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 1rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* a swatch showing which tile colour belongs to the category */
+.chip[class*="chip--"]:not(.chip--shake)::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1.5px var(--swatch-line, transparent);
+}
+
+.chip:hover {
+  background: var(--mist);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.chip--shake {
+  margin-left: auto;
+  border-style: dashed;
+}
+
+.chip--ai { --swatch: var(--cobalt); }
+.chip--ml { --swatch: var(--ink); --swatch-line: var(--paper); }
+.chip--data { --swatch: var(--flash); }
+.chip--backend { --swatch: var(--mist); --swatch-line: var(--ink); }
+.chip--platform { --swatch: #fff; --swatch-line: var(--ink); }
+.chip--lang { --swatch: var(--paper); --swatch-line: var(--cobalt); }
+
+/* --- the box of tiles: a wrapped list by default, a physics pile when JS takes over --- */
+
+.toolkit__box {
+  position: relative;
+}
+
+.toolkit__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: inline-block;
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.tile--big {
+  padding: 0.75rem 1.15rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.tile--ai { background: var(--cobalt); color: var(--paper); }
+.tile--ml { background: var(--ink); color: var(--paper); }
+.tile--data { background: var(--flash); color: var(--ink); }
+.tile--backend { background: var(--mist); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tile--platform { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.tile--lang { background: var(--paper); color: var(--cobalt); box-shadow: inset 0 0 0 2px var(--cobalt); }
+
+.tile.is-dim {
+  opacity: 0.16;
+  filter: grayscale(1);
+}
+
+.toolkit__box.is-physics {
+  height: clamp(26rem, 60vh, 32rem);
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+  touch-action: pan-y;
+}
+
+.toolkit__box.is-physics .toolkit__tiles {
+  display: block;
+  height: 100%;
+}
+
+.toolkit__box.is-physics .tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.toolkit__box.is-physics .tile.is-dropped {
+  visibility: visible;
+}
+
+@media (pointer: fine) {
+  .toolkit__box.is-physics {
+    cursor: grab;
+  }
+
+  .toolkit__box.is-physics.is-grabbing {
+    cursor: grabbing;
+  }
+}
+
+/* --- stamps --- */
+
+.stamps-head {
+  display: grid;
+  gap: 0.5rem 3rem;
+  align-items: end;
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+@media (min-width: 56em) {
+  .stamps-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+
+.stamps-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 90;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.stamps-lede {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.stamps-lede a {
+  color: var(--ink);
+}
+
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: clamp(1rem, 2vw, 1.5rem) 0.5rem;
+  list-style: none;
+}
+
+.stamp {
+  --ink-col: var(--cobalt);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 11.5rem;
+  padding: 1.4rem 1.25rem;
+  border: 3px solid var(--ink-col);
+  border-radius: 10px;
+  color: var(--ink-col);
+  text-align: center;
+  transform: rotate(var(--r, 0deg));
+  /* a little ink unevenness so they read as rubber stamps, not cards */
+  -webkit-mask-image: radial-gradient(circle at 20% 30%, #000 0 55%, rgba(0, 0, 0, 0.82) 75%, #000 100%);
+  mask-image: radial-gradient(circle at 20% 30%, #000 0 55%, rgba(0, 0, 0, 0.82) 75%, #000 100%);
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid var(--ink-col);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.stamp--ibm {
+  --ink-col: var(--ink);
+}
+
+.stamp--feature {
+  --ink-col: var(--ink);
+  background: var(--flash);
+}
+
+.stamp__issuer {
+  font-family: var(--display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stamp__name {
+  max-width: 15rem;
+  font-family: var(--display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variation-settings: "wdth" 88;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.stamp__date {
+  padding-top: 0.45rem;
+  border-top: 1.5px dashed currentColor;
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.stamp__extra {
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.chip[hidden] {
+  display: none;
+}
