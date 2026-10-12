@@ -3,27 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work | Linu Teresa</title>
-  <meta name="description" content="Linu Teresa builds ML and agentic-AI systems, from RAG pipelines to multi-agent orchestration. A look at the projects and what she did on each.">
+  <title>Linu Teresa | ML and software engineer</title>
+  <meta name="description" content="Linu Teresa builds ML and agentic-AI systems, from RAG pipelines to multi-agent orchestration. Drag through the projects and what she did on each.">
   <meta name="theme-color" content="#EEF1F6">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Work | Linu Teresa">
+  <meta property="og:title" content="Linu Teresa | ML and software engineer">
   <meta property="og:description" content="ML and agentic-AI projects, and what I actually did on each.">
   <script>
-    try {
-      var w = sessionStorage.getItem("wipe");
-      if (w) {
-        document.documentElement.classList.add("wipe-cover");
-        if (w === "photo") document.documentElement.setAttribute("data-wipe", "photo");
-      }
-    } catch (e) {}
+    (function () {
+      var root = document.documentElement;
+      try {
+        var w = sessionStorage.getItem("wipe");
+        if (w) {
+          root.classList.add("wipe-cover");
+          if (w === "photo") root.setAttribute("data-wipe", "photo");
+        }
+      } catch (e) {}
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("hero-pending");
+    })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -32,163 +36,259 @@
       <ul class="nav">
         <li><a href="index.html" aria-current="page">Work</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="photography.html">Photography</a></li>
+        <li><a href="photography.html">The other side</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main" class="page">
-    <section class="intro">
-      <h1>I take ML and agentic-AI systems from research to production.</h1>
-      <p class="lede">
-        I'm Linu Teresa, an M.S. Data Science student at the University of Maryland and a former
-        software engineer at Accenture. Below is what I've built, and what I actually did on each project.
-      </p>
-      <p class="lede">
-        Open to AI/ML engineering, software engineering and data science roles.
-        <a href="assets/Linu_Teresa_Resume.pdf" target="_blank" rel="noopener noreferrer">Read my résumé</a>.
-      </p>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="hero__kicker">Linu Teresa, ML and software engineer, M.S. Data Science at the University of Maryland</p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="w"><span>I</span></span>
+        <span class="w"><span>take</span></span>
+        <span class="w"><span>ML</span></span>
+        <span class="w"><span>and</span></span>
+        <span class="w"><span>agentic-AI</span></span>
+        <span class="w"><span>systems</span></span>
+        <span class="w"><span>from</span></span>
+        <span class="w"><span>research</span></span>
+        <span class="w"><span>to</span></span>
+        <span class="w"><span>production.</span></span>
+      </h1>
+      <svg class="hero__squiggle" viewBox="0 0 1200 120" aria-hidden="true" focusable="false">
+        <path d="M 8 84 C 120 4 210 4 290 64 S 450 124 560 54 S 760 -6 860 60 S 1060 116 1192 34"/>
+      </svg>
+      <div class="hero__foot">
+        <p class="hero__lede">
+          Two years shipping backend services at Accenture, now building RAG pipelines, multi-agent
+          systems and RLHF from scratch. Drag through the work below to see what I actually did on each project.
+        </p>
+        <div class="hero__cta">
+          <p>Open to AI/ML engineering, software engineering and data science roles.</p>
+          <a class="button" href="assets/Linu_Teresa_Resume.pdf" target="_blank" rel="noopener noreferrer">Read my résumé</a>
+        </div>
+      </div>
     </section>
 
-    <section class="projects" aria-label="Projects">
-      <article class="project">
-        <h2 class="project__title">Bayes Execution Engine</h2>
-        <div class="project__body">
-          <p class="project__story">
-            Multi-agent pipelines get stuck in loops when a model hallucinates, and stall when two sources
-            disagree. I built a plan-and-execute engine where the LLM writes the plan and a Bayesian model
-            (pgmpy) settles conflicting data, so each run follows a fixed path instead of wandering. It
-            orchestrates local LLMs with LangGraph and MCP.
-          </p>
-          <p class="project__tech">Python, LangGraph, MCP, Bayesian networks (pgmpy), multi-agent orchestration</p>
-          <a class="project__link" href="https://github.com/linuteresa/bayes-execution-engine" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+    <section class="work" aria-labelledby="work-title">
+      <div class="reel-head wrap">
+        <h2 class="section-title" id="work-title">Selected work</h2>
+        <div class="reel-controls">
+          <p class="reel-hint">Drag, swipe or use the arrows</p>
+          <span class="reel-count" aria-live="polite">1 / 7</span>
+          <button class="reel-btn" type="button" data-reel-prev aria-label="Previous project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="reel-btn" type="button" data-reel-next aria-label="Next project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
-      </article>
+      </div>
 
-      <article class="project">
-        <h2 class="project__title">Biomed RAG</h2>
-        <div class="project__body">
-          <p class="project__story">
-            A retrieval pipeline over PubMed and PMC papers, built the way I'd want one in production:
-            chunks that follow each paper's sections, dense and BM25 retrieval combined, and a labelled test
-            set so I can measure Recall, nDCG and MRR instead of guessing. Every answer comes with citations
-            you can check.
-          </p>
-          <p class="project__tech">RAG, LlamaIndex, hybrid retrieval, Pinecone, retrieval evaluation</p>
-          <a class="project__link" href="https://github.com/linuteresa/biomed-rag" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-        </div>
-      </article>
+      <div class="reel" data-reel>
+        <div class="reel__track" tabindex="0" role="region" aria-label="Projects, scroll sideways to see more">
 
-      <article class="project">
-        <h2 class="project__title">LLM Alignment Lab</h2>
-        <div class="project__body">
-          <p class="project__story">
-            To understand RLHF properly, I built the whole stack from scratch in PyTorch: supervised
-            fine-tuning, reward modeling, then PPO, DPO and GRPO. The write-up is built around a
-            reward-hacking case study that shows what the KL penalty does.
-          </p>
-          <p class="project__tech">PyTorch, RLHF, PPO / DPO / GRPO, reward modeling</p>
-          <a class="project__link" href="https://github.com/linuteresa/llm-alignment-lab" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-        </div>
-      </article>
+          <article class="panel">
+            <div class="panel__art" style="--art-bg: var(--cobalt)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <g class="ln"><path d="M90 70 L140 165 M205 50 L140 165 M205 50 L275 165 M320 80 L275 165 M140 165 L205 250 M275 165 L205 250"/></g>
+                <g class="ln"><circle class="n" cx="90" cy="70" r="20"/><circle class="n" cx="205" cy="50" r="20"/><circle class="n" cx="320" cy="80" r="20"/><circle class="n" cx="140" cy="165" r="22"/><circle class="hot" cx="275" cy="165" r="22"/><circle class="n" cx="205" cy="250" r="24"/></g>
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">Bayes Execution Engine</h3>
+              <p class="panel__story">Multi-agent pipelines loop when a model hallucinates and stall when sources disagree. I built a plan-and-execute engine where the LLM writes the plan and a Bayesian model settles conflicting data, so every run follows a fixed path.</p>
+              <p class="panel__tech">Python, LangGraph, MCP, pgmpy, multi-agent orchestration</p>
+              <a class="panel__link" href="https://github.com/linuteresa/bayes-execution-engine" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
 
-      <article class="project">
-        <h2 class="project__title">Big Data Analytics</h2>
-        <div class="project__body">
-          <p class="project__story">
-            Seven projects that cover the big-data stack end to end: batch and streaming jobs in Spark and
-            Dask, workflows scheduled with Airflow, and data kept in relational, document, graph and vector
-            stores.
-          </p>
-          <p class="project__tech">Apache Spark, Airflow, Dask, Neo4j, MongoDB, ChromaDB</p>
-          <a class="project__link" href="https://github.com/linuteresa/big-data-analytics" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-        </div>
-      </article>
+          <article class="panel">
+            <div class="panel__art" style="--art-bg: var(--ink)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <g class="ln">
+                  <rect class="n" x="60" y="70" width="140" height="180"/><path d="M80 105h100M80 130h100M80 155h70"/>
+                  <rect class="n" x="100" y="50" width="140" height="180"/><path d="M120 85h100M120 110h100M120 135h60"/>
+                  <rect class="n" x="140" y="30" width="140" height="180"/><path d="M160 65h100M160 90h100M160 115h100M160 140h50"/>
+                </g>
+                <g class="ln hot-ln"><circle cx="285" cy="185" r="48"/><path d="M320 220 L360 262"/></g>
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">Biomed RAG</h3>
+              <p class="panel__story">Retrieval over PubMed and PMC papers, built the way I'd want it in production: section-aware chunks, dense plus BM25 retrieval, and a labelled test set so Recall, nDCG and MRR are measured, not guessed. Every answer cites its sources.</p>
+              <p class="panel__tech">RAG, LlamaIndex, hybrid retrieval, Pinecone, retrieval evaluation</p>
+              <a class="panel__link" href="https://github.com/linuteresa/biomed-rag" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
 
-      <article class="project">
-        <h2 class="project__title">F1 Overtaking Analytics</h2>
-        <div class="project__body">
-          <p class="project__story">
-            How hard is it to overtake in Formula 1? I built a pipeline over decades of historical race data
-            (ingestion, feature engineering, visualization) to put a number on it, then trained a predictive
-            model on the features I engineered.
-          </p>
-          <p class="project__tech">pandas, scikit-learn, feature engineering, data visualization</p>
-          <a class="project__link" href="https://github.com/linuteresa/Data-pipeline-and-Analytics-Framework-Formula-One-historical-data" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-        </div>
-      </article>
+          <article class="panel">
+            <div class="panel__art panel__art--light" style="--art-bg: var(--mist)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <g class="ln"><path d="M60 40 V250 H360"/></g>
+                <g class="ln thick"><path d="M60 235 C 130 230 160 120 220 100 S 320 70 350 60"/></g>
+                <g class="ln dashed"><path d="M60 240 C 150 238 230 210 350 150"/></g>
+                <circle class="hot" cx="220" cy="100" r="14"/>
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">LLM Alignment Lab</h3>
+              <p class="panel__story">To really understand RLHF, I built the whole stack from scratch in PyTorch: supervised fine-tuning, reward modeling, then PPO, DPO and GRPO. It's written up around a reward-hacking case study that shows what the KL penalty does.</p>
+              <p class="panel__tech">PyTorch, RLHF, PPO, DPO, GRPO, reward modeling</p>
+              <a class="panel__link" href="https://github.com/linuteresa/llm-alignment-lab" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
 
-      <article class="project">
-        <h2 class="project__title">News Agent</h2>
-        <div class="project__body">
-          <p class="project__story">
-            An agent that puts together a current-affairs briefing and delivers it every day, without me
-            touching it.
-          </p>
-          <p class="project__tech">Python, agentic AI, LLM tools, scheduled workflows</p>
-          <a class="project__link" href="https://github.com/linuteresa/news-agent" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
-        </div>
-      </article>
+          <article class="panel">
+            <div class="panel__art" style="--art-bg: var(--cobalt)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <rect class="cell" x="40" y="40" width="44" height="44" opacity="0.55"/>
+                <rect class="cell" x="96" y="40" width="44" height="44" opacity="0.35"/>
+                <rect class="cell" x="152" y="40" width="44" height="44" opacity="0.8"/>
+                <rect class="cell" x="208" y="40" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="264" y="40" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="320" y="40" width="44" height="44" opacity="1"/>
+                <rect class="cell" x="40" y="96" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="96" y="96" width="44" height="44" opacity="0.55"/>
+                <rect class="cell" x="152" y="96" width="44" height="44" opacity="1"/>
+                <rect class="hot" x="208" y="96" width="44" height="44"/>
+                <rect class="cell" x="264" y="96" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="320" y="96" width="44" height="44" opacity="1"/>
+                <rect class="cell" x="40" y="152" width="44" height="44" opacity="0.35"/>
+                <rect class="cell" x="96" y="152" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="152" y="152" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="208" y="152" width="44" height="44" opacity="0.8"/>
+                <rect class="cell" x="264" y="152" width="44" height="44" opacity="0.8"/>
+                <rect class="cell" x="320" y="152" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="40" y="208" width="44" height="44" opacity="0.35"/>
+                <rect class="cell" x="96" y="208" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="152" y="208" width="44" height="44" opacity="1"/>
+                <rect class="cell" x="208" y="208" width="44" height="44" opacity="0.8"/>
+                <rect class="cell" x="264" y="208" width="44" height="44" opacity="0.18"/>
+                <rect class="cell" x="320" y="208" width="44" height="44" opacity="1"/>
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">Big Data Analytics</h3>
+              <p class="panel__story">Seven projects across the big-data stack: batch and streaming jobs in Spark and Dask, workflows scheduled with Airflow, and data kept in relational, document, graph and vector stores.</p>
+              <p class="panel__tech">Apache Spark, Airflow, Dask, Neo4j, MongoDB, ChromaDB</p>
+              <a class="panel__link" href="https://github.com/linuteresa/big-data-analytics" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
 
-      <article class="project">
-        <h2 class="project__title">Peekaboo</h2>
-        <div class="project__body">
-          <p class="project__story">
-            An interactive learning web app for preschoolers, with an AI tutor, built around a canvas play
-            surface.
-          </p>
-          <p class="project__tech">JavaScript, Canvas 2D, AI tutor</p>
-          <a class="project__link" href="https://github.com/linuteresa/peekaboo-webapp" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+          <article class="panel">
+            <div class="panel__art" style="--art-bg: var(--ink)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <g class="ln track"><path d="M70 190 C 60 110 120 60 185 75 S 255 140 300 105 S 365 90 352 165 S 285 245 200 232 S 78 255 70 190 Z"/></g>
+                <g class="ln dashed"><path d="M70 190 C 60 110 120 60 185 75 S 255 140 300 105 S 365 90 352 165 S 285 245 200 232 S 78 255 70 190 Z"/></g>
+                <circle class="hot" cx="185" cy="75" r="13"/><circle class="dot" cx="140" cy="68" r="13"/>
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">F1 Overtaking Analytics</h3>
+              <p class="panel__story">How hard is it to overtake in Formula 1? I built a pipeline over decades of race data (ingestion, feature engineering, visualization) to put a number on it, then trained a predictive model on the features.</p>
+              <p class="panel__tech">pandas, scikit-learn, feature engineering, data visualization</p>
+              <a class="panel__link" href="https://github.com/linuteresa/Data-pipeline-and-Analytics-Framework-Formula-One-historical-data" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__art panel__art--light" style="--art-bg: var(--mist)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <g class="ln"><rect class="n" x="50" y="55" width="210" height="200"/><path d="M75 90h160M75 120h70M75 145h70M75 170h70M75 195h70M75 220h70M165 120h70M165 145h70M165 170h70M165 195h45"/></g>
+                <circle class="hot" cx="315" cy="95" r="34"/>
+                <g class="ln"><path d="M315 35v-14M315 169v-14M255 95h-14M389 95h-14M273 53l-10-10M357 137l10 10M357 53l10-10M273 137l-10 10"/></g>
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">News Agent</h3>
+              <p class="panel__story">An agent that puts together a current-affairs briefing and delivers it every morning, without me touching it.</p>
+              <p class="panel__tech">Python, agentic AI, LLM tools, scheduled workflows</p>
+              <a class="panel__link" href="https://github.com/linuteresa/news-agent" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__art" style="--art-bg: var(--cobalt)">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+                <circle class="fill-paper" cx="150" cy="170" r="85"/>
+                <circle class="eye" cx="122" cy="160" r="11"/><circle class="eye" cx="178" cy="160" r="11"/>
+                <path class="hot" d="M265 70 L330 180 H200 Z"/>
+                <g class="ln"><rect x="250" y="200" width="60" height="60" fill="none"/></g>
+                
+              </svg>
+            </div>
+            <div class="panel__body">
+              <h3 class="panel__title">Peekaboo</h3>
+              <p class="panel__story">An interactive learning web app for preschoolers with an AI tutor, built around a canvas they can play on. It grew out of my first-author IEEE RASSE 2023 paper on personalized learning for children.</p>
+              <p class="panel__tech">JavaScript, Canvas 2D, AI tutor</p>
+              <a class="panel__link" href="https://github.com/linuteresa/peekaboo-webapp" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+            </div>
+          </article>
+
         </div>
-      </article>
+        <div class="reel-progress wrap" aria-hidden="true"><span class="reel-progress__bar"></span></div>
+      </div>
     </section>
 
-    <h2 class="section-title">Experience</h2>
-    <dl class="rows">
-      <div>
-        <dt>May 2026 to now</dt>
-        <dd>
-          <p><strong>Machine learning research intern</strong>, Vitreous State Laboratory, The Catholic University of America, Washington, DC</p>
-          <p>I own Python ML pipelines from model development to validation on real scientific data, with a reproducible evaluation stack built on pandas and scikit-learn, cross-validation and significance testing.</p>
-        </dd>
-      </div>
-      <div>
-        <dt>Jul 2023 to Jul 2025</dt>
-        <dd>
-          <p><strong>Software engineer</strong>, Accenture, Kochi</p>
-          <p>I shipped Java and Spring Boot microservices and REST APIs behind analytics dashboards used by 1,000+ people every day. I sped up backend responses by 35–40% with SQL optimization and caching, and raised test coverage to 85%, which cut production defects by 60%.</p>
-        </dd>
-      </div>
-      <div>
-        <dt>Dec 2021 to Dec 2022</dt>
-        <dd>
-          <p><strong>Research intern</strong>, IIIT Hyderabad</p>
-          <p>I delivered a real-time data pipeline and dashboard for distributed sensor data. The project won funding from the Government of Kerala to scale it up.</p>
-        </dd>
-      </div>
-      <div>
-        <dt>2023</dt>
-        <dd>
-          <p><strong>First author, IEEE RASSE 2023</strong></p>
-          <p>Enhancing Children's Learning Experience: Interactive and Personalized Video Learning with AI Technology.</p>
-        </dd>
-      </div>
-      <div>
-        <dt>Aug 2025 to May 2027</dt>
-        <dd>
-          <p><strong>M.S. Data Science</strong>, University of Maryland, College Park (GPA 4.0)</p>
-        </dd>
-      </div>
-    </dl>
+    <a class="other-side" href="photography.html">
+      <span class="other-side__inner wrap">
+        <span class="other-side__title">The other side of me</span>
+        <span class="other-side__text">Away from models and pipelines, I paint and take photos. Come see them.</span>
+      </span>
+    </a>
 
-    <p class="lede">Want to talk about a role or a project? <a href="contact.html">Get in touch</a>.</p>
+    <section class="wrap" aria-labelledby="exp-title">
+      <h2 class="section-title" id="exp-title">Experience</h2>
+      <dl class="rows">
+        <div>
+          <dt>May 2026 to now</dt>
+          <dd>
+            <p><strong>Machine learning research intern</strong>, Vitreous State Laboratory, The Catholic University of America, Washington, DC</p>
+            <p>I own Python ML pipelines from model development to validation on real scientific data, with a reproducible evaluation stack built on pandas and scikit-learn, cross-validation and significance testing.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Jul 2023 to Jul 2025</dt>
+          <dd>
+            <p><strong>Software engineer</strong>, Accenture, Kochi</p>
+            <p>I shipped Java and Spring Boot microservices and REST APIs behind analytics dashboards used by 1,000+ people every day. I sped up backend responses by 35–40% with SQL optimization and caching, and raised test coverage to 85%, which cut production defects by 60%.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Dec 2021 to Dec 2022</dt>
+          <dd>
+            <p><strong>Research intern</strong>, IIIT Hyderabad</p>
+            <p>I delivered a real-time data pipeline and dashboard for distributed sensor data. The project won funding from the Government of Kerala to scale it up.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>2023</dt>
+          <dd>
+            <p><strong>First author, IEEE RASSE 2023</strong></p>
+            <p>Enhancing Children's Learning Experience: Interactive and Personalized Video Learning with AI Technology.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>Aug 2025 to May 2027</dt>
+          <dd>
+            <p><strong>M.S. Data Science</strong>, University of Maryland, College Park (GPA 4.0)</p>
+          </dd>
+        </div>
+      </dl>
+
+      <p class="closing">Want to talk about a role or a project? <a href="contact.html">Get in touch</a>.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <span>© <span id="year">2026</span> Linu Teresa</span>
     <span>M.S. Data Science, University of Maryland</span>
   </footer>
+
+  <div class="reel-cursor" aria-hidden="true"><span>Drag</span></div>
 
   <div class="wipe" aria-hidden="true">
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" focusable="false">
@@ -199,6 +299,8 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/reel.js" defer></script>
   <script src="js/transition.js" defer></script>
 </body>
 </html>
