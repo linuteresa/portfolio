@@ -54,12 +54,7 @@
   var hint = document.createElement("p");
   hint.className = "silk-hint";
   hint.setAttribute("aria-hidden", "true");
-  var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-  hint.textContent = touch ? "Swipe or double-tap to open" : "Drag or double-click to open";
-  var skip = document.createElement("button");
-  skip.type = "button";
-  skip.className = "silk-skip";
-  skip.textContent = "Skip";
+  hint.textContent = "Drag or double-tap to reveal";
 
   // ---------- GL ----------
   var VERT =
@@ -283,7 +278,6 @@
     if (grab >= 0) { fix[grab] = 0; grab = -1; }
     dragging = false;
     hint.classList.add("is-gone");
-    skip.classList.add("is-gone");
     gatherDir = dir || 1;
     var cols = [], c;
     for (c = 0; c < 5; c++) cols.push(gatherDir > 0 ? COLS - 1 - c : c);
@@ -306,7 +300,7 @@
     window.removeEventListener("resize", resize);
     window.removeEventListener("keydown", onKey, true);
     window.removeEventListener("wheel", onWheel);
-    canvas.remove(); hint.remove(); skip.remove();
+    canvas.remove(); hint.remove();
     root.style.overflow = "";
     root.classList.remove("silk-on", "silk-active");
     announce();
@@ -377,7 +371,6 @@
   canvas.addEventListener("pointerup", drop);
   canvas.addEventListener("pointercancel", drop);
 
-  skip.addEventListener("click", function () { release(1); });
   window.addEventListener("keydown", onKey, true);
   window.addEventListener("wheel", onWheel, { passive: true });
   window.addEventListener("resize", resize);
@@ -386,7 +379,6 @@
   try {
     document.body.appendChild(canvas);
     document.body.appendChild(hint);
-    document.body.appendChild(skip);
     root.style.overflow = "hidden";
     resize();
     last = performance.now();

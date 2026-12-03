@@ -1415,8 +1415,7 @@ html.silk-active::before {
   pointer-events: none;
 }
 
-.silk-hint,
-.silk-skip {
+.silk-hint {
   position: fixed;
   z-index: 1002;
   font-family: var(--display);
@@ -1444,26 +1443,7 @@ html.silk-active::before {
   content: " \2192";
 }
 
-.silk-skip {
-  top: 1.25rem;
-  right: var(--gutter);
-  padding: 0.5rem 0.9rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.silk-skip:hover,
-.silk-skip:focus-visible {
-  background: #fff;
-  color: var(--cobalt);
-}
-
-.silk-hint.is-gone,
-.silk-skip.is-gone {
+.silk-hint.is-gone {
   opacity: 0;
   pointer-events: none;
 }
