@@ -19,7 +19,10 @@
           if (w === "photo") root.setAttribute("data-wipe", "photo");
         }
       } catch (e) {}
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("hero-pending");
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!calm) root.classList.add("hero-pending");
+      // silk cover: only on a fresh load of the homepage, never when arriving through the page wipe
+      if (!calm && !root.classList.contains("wipe-cover")) root.classList.add("silk-on");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -421,6 +424,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/silk.js" defer></script>
   <script src="js/home.js" defer></script>
   <script src="js/reel.js" defer></script>
   <script src="js/toolkit.js" defer></script>

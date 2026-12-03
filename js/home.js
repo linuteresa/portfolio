@@ -27,7 +27,15 @@
   gsap.set(words, { y: 0, yPercent: 105 });
   if (foot) gsap.set(foot, { opacity: 0, y: 18 });
 
-  var tl = gsap.timeline({ delay: delay });
+  // With the silk cover on, hold the entrance until the silk starts leaving (silk.js fires
+  // `silk:reveal`, or sets window.__silkDone if it bailed). The timeout is a last-resort failsafe.
+  var silkWait = root.classList.contains("silk-on") && !window.__silkDone;
+  var tl = gsap.timeline({ delay: delay, paused: silkWait });
+  if (silkWait) {
+    var go = function () { tl.play(); };
+    document.addEventListener("silk:reveal", go, { once: true });
+    setTimeout(go, 9000);
+  }
   tl.to(words, { yPercent: 0, duration: 0.95, ease: "power3.out", stagger: 0.05 });
   if (squiggle) {
     tl.to(squiggle, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 0.45);
