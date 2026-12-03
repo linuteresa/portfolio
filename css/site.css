@@ -1374,3 +1374,96 @@ a:hover {
 .chip[hidden] {
   display: none;
 }
+
+/* ---------- silk page (homepage cover) ---------- */
+
+/* pearl-blue cover from first paint until silk.js has drawn the cloth (or a failsafe lifts it) */
+html.silk-on::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #dde4f1;
+  animation: silk-failsafe 0s linear 3.5s forwards;
+}
+
+html.silk-active::before {
+  display: none;
+}
+
+@keyframes silk-failsafe {
+  to { visibility: hidden; }
+}
+
+.silk-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1001;
+  touch-action: none;
+  cursor: grab;
+  transition: opacity 0.5s ease;
+}
+
+.silk-canvas.is-grabbing {
+  cursor: grabbing;
+}
+
+.silk-canvas.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.silk-hint,
+.silk-skip {
+  position: fixed;
+  z-index: 1002;
+  font-family: var(--display);
+  color: var(--ink-soft);
+  transition: opacity 0.4s ease;
+}
+
+.silk-hint {
+  left: 50%;
+  bottom: clamp(2rem, 9vh, 5rem);
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  animation: silk-hint-nudge 2.4s ease-in-out infinite;
+}
+
+.silk-hint::after {
+  content: " \2192";
+}
+
+.silk-skip {
+  top: 1.25rem;
+  right: var(--gutter);
+  padding: 0.5rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.silk-skip:hover,
+.silk-skip:focus-visible {
+  color: var(--ink);
+}
+
+.silk-hint.is-gone,
+.silk-skip.is-gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes silk-hint-nudge {
+  0%, 100% { transform: translateX(-50%); }
+  50% { transform: translateX(calc(-50% + 8px)); }
+}
