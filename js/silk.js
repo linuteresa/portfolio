@@ -14,7 +14,9 @@
   var COLS = 34, ROWS = 22, N = COLS * ROWS;
   var ITER = 12, GRAV = 760, DAMP = 0.992, Z_SPRING = 2.2;
   var IDLE_FIRST = 3800, IDLE_AFTER = 2400;   // ms before it drifts away by itself
-  var GATHER_MS = 1500, FADE_AT = 1350;        // ms into the pull-off
+  var GATHER_MS = 1500, FADE_AT = 1350;        // ms into the pull-off (quick, after a drag)
+  var SLOW_GATHER_MS = 3600;                   // double-tap: slow enough to watch the silk travel
+  var gatherMs = GATHER_MS, fadeAt = FADE_AT;
 
   var canvas = document.createElement("canvas");
   canvas.className = "silk-canvas";
@@ -212,7 +214,7 @@
       var ty = -(W + H) * 0.7;
       for (var r = 0; r < anchors.length; r++) {
         var an = anchors[r];
-        var l = Math.min(Math.max((u - 0.05 * r) / (GATHER_MS / 1000), 0), 1);
+        var l = Math.min(Math.max((u - 0.05 * r) / (gatherMs / 1000), 0), 1);
         var e = l < 0.5 ? 4 * l * l * l : 1 - Math.pow(-2 * l + 2, 3) / 2;
         var o = (r - 2) * 10;
         px[an.i] = qx[an.i] = an.x + (tx + o - an.x) * e;
@@ -272,8 +274,10 @@
     if (state === "hold") layout();
   }
 
-  function release(dir) {
+  function release(dir, slow) {
     if (state !== "hold") return;
+    gatherMs = slow ? SLOW_GATHER_MS : GATHER_MS;
+    fadeAt = gatherMs - 150;
     state = "gather";
     clearTimeout(idleTimer);
     if (grab >= 0) { fix[grab] = 0; grab = -1; }
@@ -287,7 +291,7 @@
     anchors = cols.map(function (col) { return { i: col, x: px[col], y: py[col] }; });
     anchors.forEach(function (an) { fix[an.i] = 1; });
     gatherT0 = performance.now();
-    setTimeout(announce, 420);       // hero starts rising as the silk leaves
+    setTimeout(announce, slow ? 900 : 420);       // hero starts rising as the silk leaves
   }
 
   function armIdle(ms) {
@@ -321,8 +325,8 @@
     draw();
     if (state === "gather") {
       var ms = performance.now() - gatherT0;
-      if (ms > FADE_AT) canvas.classList.add("is-leaving");
-      if (ms > FADE_AT + 520) cleanup();
+      if (ms > fadeAt) canvas.classList.add("is-leaving");
+      if (ms > fadeAt + 520) cleanup();
     }
   }
 
@@ -334,7 +338,7 @@
     var nowT = performance.now();
     if (nowT - lastTap < 380 && Math.abs(e.clientX - tapX) < 50 && Math.abs(e.clientY - tapY) < 50) {
       lastTap = 0;
-      release(1);
+      release(1, true);
       return;
     }
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
