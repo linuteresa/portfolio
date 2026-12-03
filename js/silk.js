@@ -45,14 +45,15 @@
   var cA = [], cB = [], cR = [], cK = [];
   var state = "hold";                 // hold -> gather -> gone
   var grab = -1, gx = 0, gy = 0, p0x = 0, p0y = 0, dragging = false;
-  var anchors = [], gatherT0 = 0, gatherDir = 1;
+  var anchors = [], gatherT0 = 0, gatherDir = 1, lastTap = 0, tapX = 0, tapY = 0;
   var idleTimer = 0, raf = 0, last = 0, acc = 0, clock = 0, announced = false;
 
   // ---------- UI bits ----------
   var hint = document.createElement("p");
   hint.className = "silk-hint";
   hint.setAttribute("aria-hidden", "true");
-  hint.textContent = "Pull the silk aside";
+  var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  hint.textContent = touch ? "Swipe or double-tap to open" : "Drag or double-click to open";
   var skip = document.createElement("button");
   skip.type = "button";
   skip.className = "silk-skip";
@@ -79,10 +80,10 @@
     "  float d = max(dot(n, L), 0.0);" +
     "  float s1 = pow(max(dot(n, normalize(L + V)), 0.0), 28.0);" +
     "  float s2 = pow(max(dot(n, normalize(vec3(0.6, 0.3, 0.7) + V)), 0.0), 12.0);" +
-    "  vec3 base = mix(vec3(0.835, 0.859, 0.910), vec3(0.930, 0.945, 0.970), vUv.y);" +
-    "  vec3 col = mix(vec3(0.43, 0.50, 0.78), base, 0.35 + 0.65 * d);" +
-    "  col += vec3(1.0, 0.99, 0.96) * (s1 * 0.55 + s2 * 0.18);" +
-    "  col += (1.0 - abs(n.z)) * 0.06;" +
+    "  vec3 base = mix(vec3(0.14, 0.27, 0.94), vec3(0.30, 0.46, 1.0), vUv.y);" +
+    "  vec3 col = mix(vec3(0.03, 0.07, 0.32), base, 0.30 + 0.70 * d);" +
+    "  col += vec3(0.85, 0.90, 1.0) * (s1 * 0.60 + s2 * 0.20);" +
+    "  col += (1.0 - abs(n.z)) * 0.08;" +
     "  gl_FragColor = vec4(col, 1.0);" +
     "}";
 
@@ -329,6 +330,13 @@
   canvas.addEventListener("pointerdown", function (e) {
     if (state !== "hold") return;
     e.preventDefault();
+    // double tap / double click sends the silk away on its own
+    var nowT = performance.now();
+    if (nowT - lastTap < 380 && Math.abs(e.clientX - tapX) < 50 && Math.abs(e.clientY - tapY) < 50) {
+      lastTap = 0;
+      release(1);
+      return;
+    }
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     clearTimeout(idleTimer);
     var best = -1, bd = Infinity;
@@ -359,6 +367,7 @@
     if (state !== "hold") return;
     if (Math.sqrt(dx * dx + dy * dy) > 90) { release(dx < -20 ? -1 : 1); return; }
     if (grab >= 0) { fix[grab] = 0; grab = -1; }
+    if (Math.sqrt(dx * dx + dy * dy) < 12) { lastTap = performance.now(); tapX = gx; tapY = gy; }
     armIdle(IDLE_AFTER);
   }
   canvas.addEventListener("pointerup", drop);
